@@ -33,10 +33,15 @@ const getMyEnrollments = async (studentId) => {
 };
 
 const completeLesson = async (enrollId, lessonId) => {
-  const enrollment = await Enrollment.findById(enrollId);
-  if (!enrollment) throw new Error("Enrollment not found");
+  if (!lessonId) {
+    throw new Error("lessonId is required");
+  }
 
-  // avoid duplicates
+  const enrollment = await Enrollment.findById(enrollId);
+  if (!enrollment) {
+    throw new Error("Enrollment not found");
+  }
+
   const alreadyDone = enrollment.progress.completedLessons
     .map(String)
     .includes(String(lessonId));
@@ -45,10 +50,13 @@ const completeLesson = async (enrollId, lessonId) => {
     enrollment.progress.completedLessons.push(lessonId);
   }
 
-  // calculate percent
   const course = await Course.findById(enrollment.course);
-  const totalLessons = course.syllabus.reduce(
-    (sum, mod) => sum + mod.lessons.length,
+  if (!course) {
+    throw new Error("Course not found");
+  }
+
+  const totalLessons = (course.syllabus || []).reduce(
+    (sum, mod) => sum + (mod.lessons?.length || 0),
     0
   );
 
@@ -56,8 +64,7 @@ const completeLesson = async (enrollId, lessonId) => {
   enrollment.progress.percent =
     totalLessons === 0 ? 0 : Math.round((completed / totalLessons) * 100);
 
-  // Missing await on async Mongoose save (Code-9 bug)
-  enrollment.save();
+  await enrollment.save();
   return enrollment;
 };
 
