@@ -1,6 +1,7 @@
 const dotenv = require("dotenv");
 dotenv.config();
 
+const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
 const connectDB = require("./src/config/db");
 const User = require("./src/models/User");
@@ -56,7 +57,8 @@ const seedDatabase = async () => {
     console.log("Seeding Courses...");
     const course1 = await Course.create({
       title: "Complete Web Development Masterclass with Next.js & React 19",
-      description: "Master modern web development from HTML/CSS to advanced React 19, Next.js App Router, Express, and MongoDB. Includes hands-on real-world projects, live classes, quizzes, and code reviews.",
+      description:
+        "Master modern web development from HTML/CSS to advanced React 19, Next.js App Router, Express, and MongoDB. Includes hands-on real-world projects, live classes, quizzes, and code reviews.",
       instructorName: "Jhankar Mahbub",
       price: 5000,
       category: "Web Development",
@@ -90,7 +92,8 @@ const seedDatabase = async () => {
             {
               title: "Lesson 2: Flexbox & Grid Layouts Deep Dive",
               videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-              assignmentPrompt: "Build a fully responsive pricing card layout using CSS Flexbox and Grid. Submit your GitHub repository URL or live link.",
+              assignmentPrompt:
+                "Build a fully responsive pricing card layout using CSS Flexbox and Grid. Submit your GitHub repository URL or live link.",
             },
           ],
         },
@@ -111,7 +114,8 @@ const seedDatabase = async () => {
             {
               title: "Lesson 2: Redux Toolkit & Global State",
               videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-              assignmentPrompt: "Implement a persistent shopping cart using Redux Toolkit and LocalStorage. Submit your code repo link.",
+              assignmentPrompt:
+                "Implement a persistent shopping cart using Redux Toolkit and LocalStorage. Submit your code repo link.",
             },
           ],
         },
@@ -120,7 +124,8 @@ const seedDatabase = async () => {
 
     const course2 = await Course.create({
       title: "Python for Data Science & Machine Learning",
-      description: "Learn Python programming, NumPy, Pandas, Matplotlib, and Scikit-Learn to solve real-world data science problems and build predictive machine learning models.",
+      description:
+        "Learn Python programming, NumPy, Pandas, Matplotlib, and Scikit-Learn to solve real-world data science problems and build predictive machine learning models.",
       instructorName: "Dr. Anisul Islam",
       price: 4500,
       category: "Data Science",
@@ -146,7 +151,8 @@ const seedDatabase = async () => {
             {
               title: "Lesson 2: Exploratory Data Analysis with Pandas",
               videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-              assignmentPrompt: "Analyze the provided CSV dataset using Pandas and generate summary statistics and charts.",
+              assignmentPrompt:
+                "Analyze the provided CSV dataset using Pandas and generate summary statistics and charts.",
             },
           ],
         },
@@ -155,7 +161,8 @@ const seedDatabase = async () => {
 
     const course3 = await Course.create({
       title: "Cross-Platform Mobile Development with Flutter & Dart",
-      description: "Build beautiful, high-performance native iOS and Android apps using Flutter framework and Dart programming language.",
+      description:
+        "Build beautiful, high-performance native iOS and Android apps using Flutter framework and Dart programming language.",
       instructorName: "Sumit Saha",
       price: 4000,
       category: "Mobile App",
@@ -183,10 +190,141 @@ const seedDatabase = async () => {
       ],
     });
 
+    const course4 = await Course.create({
+      title: "Backend Engineering with Node.js, Express & REST APIs",
+      description:
+        "Build scalable server-side applications with Node.js, Express, JWT authentication, Zod validation, and MongoDB aggregation.",
+      instructorName: "Md Jubair Hossain",
+      price: 3800,
+      category: "Backend Development",
+      tags: ["Node.js", "Express", "MongoDB", "Backend", "API"],
+      batches: [
+        { name: "Batch 1 (2026)", startDate: new Date("2026-05-10") },
+        { name: "Batch 2 (2026)", startDate: new Date("2026-08-15") },
+      ],
+      syllabus: [
+        {
+          title: "Module 1: Express Routing, Auth & Validation",
+          lessons: [
+            {
+              title: "Lesson 1: RESTful APIs & Status Codes",
+              videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+              quiz: [
+                {
+                  question: "Which HTTP method is standard for partial resource updates?",
+                  options: ["GET", "PATCH", "HEAD", "TRACE"],
+                  correctIndex: 1,
+                },
+              ],
+            },
+            {
+              title: "Lesson 2: JWT Middleware & Protected Routes",
+              videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+              assignmentPrompt:
+                "Implement role-based middleware in Express and submit your GitHub repository link.",
+            },
+          ],
+        },
+      ],
+    });
+
+    const course5 = await Course.create({
+      title: "TypeScript & Full-Stack Architecture for Modern Apps",
+      description:
+        "Write type-safe frontend and backend code with TypeScript, clean service layers, error handling, and modular architecture.",
+      instructorName: "Saimon Hossain",
+      price: 4200,
+      category: "Web Development",
+      tags: ["TypeScript", "React", "Node.js", "Architecture", "Fullstack"],
+      batches: [
+        { name: "Batch 1 (2026)", startDate: new Date("2026-07-01") },
+      ],
+      syllabus: [
+        {
+          title: "Module 1: Type System, Interfaces & Generics",
+          lessons: [
+            {
+              title: "Lesson 1: Union Types, Narrowing & Interfaces",
+              videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+              quiz: [
+                {
+                  question: "What does TypeScript compile down to for browser/Node execution?",
+                  options: ["WebAssembly", "JavaScript", "Bytecode", "JSON"],
+                  correctIndex: 1,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+
+    const course6 = await Course.create({
+      title: "SQL, Data Warehousing & BI Analytics Practical",
+      description:
+        "Master relational schemas, complex joins, window functions, query optimization, and analytical reporting for data-driven decisions.",
+      instructorName: "Mohiuddin",
+      price: 3500,
+      category: "Data Science",
+      tags: ["SQL", "Data Analytics", "Database", "BI", "Data Science"],
+      batches: [
+        { name: "Batch 1 (2026)", startDate: new Date("2026-09-01") },
+      ],
+      syllabus: [
+        {
+          title: "Module 1: Joins, Grouping & Window Functions",
+          lessons: [
+            {
+              title: "Lesson 1: Aggregations & Filtering Groups",
+              videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+              assignmentPrompt:
+                "Write SQL queries for monthly revenue and top-performing categories, then share your query file link.",
+            },
+          ],
+        },
+      ],
+    });
+
+    const course7 = await Course.create({
+      title: "UI/UX Design Systems & Responsive Frontend Craft",
+      description:
+        "Design consistent interfaces, spacing scales, accessible components, and responsive layouts with Tailwind CSS and modern design systems.",
+      instructorName: "Md. Anisuzzaman Pamel",
+      price: 3000,
+      category: "UI/UX & Frontend",
+      tags: ["UI/UX", "Tailwind CSS", "Design System", "CSS", "Frontend"],
+      batches: [
+        { name: "Batch 1 (2026)", startDate: new Date("2026-10-01") },
+      ],
+      syllabus: [
+        {
+          title: "Module 1: Visual Hierarchy & Responsive Grids",
+          lessons: [
+            {
+              title: "Lesson 1: Typography, Contrast & Spacing",
+              videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+              quiz: [
+                {
+                  question: "Why is sufficient text contrast important in UI design?",
+                  options: [
+                    "It reduces database size",
+                    "It improves readability and accessibility",
+                    "It replaces CSS variables",
+                    "It speeds up DNS lookup",
+                  ],
+                  correctIndex: 1,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+
     console.log("Seeding Enrollments...");
     const lesson1Id = course1.syllabus[0].lessons[0]._id;
 
-    const enrollment1 = await Enrollment.create({
+    await Enrollment.create({
       student: student1._id,
       course: course1._id,
       batchId: course1.batches[0]._id,
@@ -196,7 +334,7 @@ const seedDatabase = async () => {
       },
     });
 
-    const enrollment2 = await Enrollment.create({
+    await Enrollment.create({
       student: student1._id,
       course: course2._id,
       batchId: course2.batches[0]._id,
@@ -206,13 +344,23 @@ const seedDatabase = async () => {
       },
     });
 
-    const enrollment3 = await Enrollment.create({
+    await Enrollment.create({
       student: student2._id,
       course: course1._id,
       batchId: course1.batches[0]._id,
       progress: {
         completedLessons: [lesson1Id],
         percent: 25,
+      },
+    });
+
+    await Enrollment.create({
+      student: student3._id,
+      course: course4._id,
+      batchId: course4.batches[0]._id,
+      progress: {
+        completedLessons: [],
+        percent: 0,
       },
     });
 
@@ -251,9 +399,11 @@ const seedDatabase = async () => {
     console.log("Password: student123");
     console.log("-----------------------------------------");
 
+    await mongoose.connection.close();
     process.exit(0);
   } catch (error) {
     console.error("Seeding Error:", error);
+    await mongoose.connection.close().catch(() => { });
     process.exit(1);
   }
 };

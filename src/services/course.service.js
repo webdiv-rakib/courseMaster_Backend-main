@@ -2,6 +2,8 @@
 
 const Course = require("../models/Course");
 
+const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 const getCourses = async (query) => {
   const {
     page = 1,
@@ -18,21 +20,28 @@ const getCourses = async (query) => {
 
   const filter = {};
 
-  if (search && typeof search === "string") {
+  if (search && typeof search === "string" && search.trim()) {
+    const safeSearch = escapeRegex(search.trim());
     filter.$or = [
-      { title: { $regex: search, $options: "i" } },
-      { instructorName: { $regex: search, $options: "i" } },
+      { title: { $regex: safeSearch, $options: "i" } },
+      { instructorName: { $regex: safeSearch, $options: "i" } },
     ];
   }
 
-  if (category && typeof category === "string") {
-    filter.category = category;
+  if (category && typeof category === "string" && category.trim()) {
+    const safeCategory = escapeRegex(category.trim());
+    filter.category = { $regex: safeCategory, $options: "i" };
   }
 
-  if (tags && typeof tags === "string") {
-    const tagArray = tags.split(",").map(t => t.trim()).filter(t => t); // "mern,react"
-    if (tagArray.length > 0) {
-      filter.tags = { $in: tagArray };
+  if (tags && typeof tags === "string" && tags.trim()) {
+    const tagRegexes = tags
+      .split(",")
+      .map((t) => t.trim())
+      .filter(Boolean)
+      .map((t) => new RegExp(escapeRegex(t), "i"));
+
+    if (tagRegexes.length > 0) {
+      filter.tags = { $in: tagRegexes };
     }
   }
 

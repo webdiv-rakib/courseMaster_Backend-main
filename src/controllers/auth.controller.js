@@ -45,5 +45,14 @@ const me = async (req, res) => {
   }
 };
 
-module.exports = { register, login, me };
+const logout = async (req, res) => {
+  res.clearCookie("token", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+  });
+  res.json({ message: "Logged out successfully" });
+};
+
+module.exports = { register, login, me, logout };
 

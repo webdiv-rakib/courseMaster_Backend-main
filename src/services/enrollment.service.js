@@ -15,11 +15,14 @@ const enrollCourse = async (studentId, courseId, batchId = null) => {
     throw new Error("Already enrolled in this course");
   }
 
+  const safeBatchId =
+    batchId && mongoose.Types.ObjectId.isValid(batchId) ? batchId : null;
+
   // Create new enrollment
   const enrollment = await Enrollment.create({
     student: studentId,
     course: courseId,
-    ...(batchId ? { batchId } : {}),
+    ...(safeBatchId ? { batchId: safeBatchId } : {}),
     progress: { completedLessons: [], percent: 0 },
   });
 
