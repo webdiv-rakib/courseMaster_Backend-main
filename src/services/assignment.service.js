@@ -4,7 +4,10 @@ const Enrollment = require("../models/Enrollment");
 const submitAssignment = async (studentId, payload) => {
   const { courseId, lessonId, answerType, answer } = payload;
 
-  // ensure student enrolled
+  if (!courseId || !lessonId || !answerType || typeof answer !== "string" || !answer.trim()) {
+    throw new Error("courseId, lessonId, answerType, and answer are required");
+  }
+
   const enrolled = await Enrollment.findOne({ student: studentId, course: courseId });
   if (!enrolled) throw new Error("You are not enrolled in this course");
 
@@ -13,7 +16,7 @@ const submitAssignment = async (studentId, payload) => {
     course: courseId,
     lessonId,
     answerType,
-    answer,
+    answer: answer.trim(),
   });
 
   return submission;
