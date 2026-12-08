@@ -11,9 +11,25 @@ const register = async (req, res) => {
   }
 };
 
+// const login = async (req, res) => {
+//   try {
+//     const data = await authService.login(req.body);
+//     res.json(data);
+//   } catch (err) {
+//     res.status(400).json({ message: err.message });
+//   }
+// };
+
+
 const login = async (req, res) => {
   try {
     const data = await authService.login(req.body);
+    res.cookie("token", data.token, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    });
     res.json(data);
   } catch (err) {
     res.status(400).json({ message: err.message });
