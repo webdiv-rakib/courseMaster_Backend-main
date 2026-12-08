@@ -4,7 +4,10 @@ const QuizSubmission = require("../models/QuizSubmission");
 
 const submitQuiz = async (studentId, payload) => {
   const { courseId, lessonId, answers } = payload;
-  // answers = [selectedIndex, selectedIndex, ...]
+
+  if (!Array.isArray(answers)) {
+    throw new Error("answers must be an array");
+  }
 
   const enrolled = await Enrollment.findOne({ student: studentId, course: courseId });
   if (!enrolled) throw new Error("You are not enrolled in this course");
@@ -12,10 +15,9 @@ const submitQuiz = async (studentId, payload) => {
   const course = await Course.findById(courseId);
   if (!course) throw new Error("Course not found");
 
-  // find lesson quiz
   let quiz = null;
-  for (const mod of course.syllabus) {
-    const lesson = mod.lessons.id(lessonId);
+  for (const mod of course.syllabus || []) {
+    const lesson = mod.lessons?.id(lessonId);
     if (lesson) {
       quiz = lesson.quiz || [];
       break;
@@ -30,21 +32,8 @@ const submitQuiz = async (studentId, payload) => {
   });
 
   const total = quiz.length;
-  // Code-4 bug: multiplied by 10 instead of 100
-  const percent = Math.round((score / total) * 10);
+  const percent = Math.round((score / total) * 100);
 
-  // Check if student already submitted this quiz (optional - allow retakes)
-  // If you want to prevent duplicates, uncomment the following:
-  // const existing = await QuizSubmission.findOne({
-  //   student: studentId,
-  //   course: courseId,
-  //   lessonId,
-  // });
-  // if (existing) {
-  //   throw new Error("You have already submitted this quiz");
-  // }
-
-  // Save quiz submission to database
   const submission = await QuizSubmission.create({
     student: studentId,
     course: courseId,
@@ -55,7 +44,6 @@ const submitQuiz = async (studentId, payload) => {
     percent,
   });
 
-  // Verify it was saved
   if (!submission || !submission._id) {
     throw new Error("Failed to save quiz submission");
   }
